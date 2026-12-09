@@ -15,14 +15,16 @@ LIB = """* Lesson 2 device models
 * This is a simplified DC model: the thermal and SOA limits are NOT simulated.
 .model 2N3055 NPN (IS=2.5E-12 BF=60 VAF=100 IKF=10 ISE=1E-10 NE=1.5
 + BR=4 VAR=20 RB=0.5 RC=0.05 RE=0.02 CJE=1N CJC=0.5N TF=1U TR=10U)
-* 1N4742A: 12 V, 1 W zener (Izt = 21 mA, Zzt = 9 ohm typical).
-.model 1N4742A D (IS=1E-12 BV=12 IBV=0.021 RS=2)
+* 1N4742A: 12 V, 1 W zener (Izt = 21 mA, Zzt = 9 ohm MAX, worst case).
+* Vz = BV + IBV*RS = 11.83 + 0.021*8 = 12.0 V at 21 mA (BV is the extrapolated
+* intercept; RS sets the slope, measured ~9 ohm). Typical parts will sag less.
+.model 1N4742A D (IS=1E-12 BV=11.83 IBV=0.021 RS=8)
 """
 
 s = Sch(TITLE)
 s.text(TITLE, 20, 18, size=2.54)
-s.text("Vin = 20 V, 12 V zener, output about 11.3 V. The load current source is swept 0 to 1 A.", 20, 25)
-s.text("The pass transistor burns (Vin - Vout) x I. At 1 A that is about 8.6 W - a real heatsink problem.", 20, 30)
+s.text("Vin = 20 V, 12 V zener, output about 11.2 V at 1 A (11.5 V no-load). Load current source swept 0 to 1 A.", 20, 25)
+s.text("The pass transistor burns (Vin - Vout) x I. At 1 A that is about 8.7 W - a real heatsink problem.", 20, 30)
 
 # --- input supply and top rail
 s.place("Simulation_SPICE:VDC", "V1", "20", 50, 80)

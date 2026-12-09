@@ -12,11 +12,11 @@
   <text x="540" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Bench power supply: 0-30 V, 0-10 A, the big blocks</text>
 
   <!-- danger zone -->
-  <rect x="8" y="48" width="400" height="140" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="208" y="66" text-anchor="middle" font-weight="bold" fill="#c0392b">220 V side: can kill. Ready-made parts only.</text>
+  <rect x="8" y="48" width="335" height="140" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="176" y="66" text-anchor="middle" font-weight="bold" fill="#c0392b">230 V side: can kill. Ready-made parts only.</text>
   <!-- low-voltage zone -->
-  <rect x="414" y="48" width="658" height="140" rx="10" fill="#eef7ee" stroke="#2e7d32" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="743" y="66" text-anchor="middle" font-weight="bold" fill="#2e7d32">Low-voltage side (under 50 V): this is what we design and simulate</text>
+  <rect x="349" y="48" width="723" height="140" rx="10" fill="#eef7ee" stroke="#2e7d32" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="710" y="66" text-anchor="middle" font-weight="bold" fill="#2e7d32">Low-voltage side (under 50 V): this is what we design and simulate</text>
 
   <!-- power path boxes -->
   <g fill="#f4f6f9" stroke="#34495e" stroke-width="1.5">
@@ -29,7 +29,7 @@
     <rect x="908" y="78" width="156" height="96" rx="6"/>
   </g>
   <g text-anchor="middle" fill="#2c3e50">
-    <text x="76" y="110"><tspan font-weight="bold">220 V AC</tspan><tspan x="76" dy="18">wall plug</tspan><tspan x="76" dy="18">(mains)</tspan></text>
+    <text x="76" y="110"><tspan font-weight="bold">230 V AC</tspan><tspan x="76" dy="18">wall plug</tspan><tspan x="76" dy="18">(mains)</tspan></text>
     <text x="210" y="110"><tspan font-weight="bold">Protection</tspan><tspan x="210" dy="18">fuse, switch,</tspan><tspan x="210" dy="18">earth wire</tspan></text>
     <text x="343" y="104"><tspan font-weight="bold">Isolation</tspan><tspan x="343" dy="18">transformer, or</tspan><tspan x="343" dy="18">a ready-made</tspan><tspan x="343" dy="18">supply module</tspan></text>
     <text x="496" y="104"><tspan font-weight="bold">Rectify + smooth</tspan><tspan x="496" dy="18">AC becomes DC</tspan><tspan x="496" dy="18">about 40 V</tspan><tspan x="496" dy="18" font-size="11" fill="#555">(Lesson 1)</tspan></text>
@@ -46,7 +46,7 @@
     <line x1="732" y1="126" x2="744" y2="126"/>
     <line x1="894" y1="126" x2="906" y2="126"/>
   </g>
-  <text x="540" y="206" text-anchor="middle" font-size="12" fill="#2c3e50">Thick arrows: the power flowing to your load. Blue arrows: small control signals.</text>
+  <text x="540" y="394" text-anchor="middle" font-size="12" fill="#2c3e50">Thick arrows: the power flowing to your load. Blue arrows: small control signals.</text>
 
   <!-- control row -->
   <g fill="#eaf2fb" stroke="#1f6fb2" stroke-width="1.5">

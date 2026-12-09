@@ -12,6 +12,7 @@
   <text x="218" y="78" text-anchor="middle" font-weight="bold" fill="#c0392b">230 V side: can kill. Never a DIY circuit.</text>
   <rect x="652" y="56" width="420" height="430" rx="10" fill="#eef7ee" stroke="#2e7d32" stroke-width="2" stroke-dasharray="7 5"/>
   <text x="862" y="78" text-anchor="middle" font-weight="bold" fill="#2e7d32">30 V side: isolated — this is the side we design</text>
+  <text x="862" y="97" text-anchor="middle" font-weight="bold" fill="#2e7d32">treat as live</text>
 
   <!-- iron core -->
   <text x="540" y="150" text-anchor="middle" font-size="12" fill="#555555">iron core:</text>
@@ -70,7 +71,7 @@
   <!-- turns rule -->
   <rect x="200" y="498" width="680" height="58" rx="6" fill="#f4f6f9" stroke="#34495e" stroke-width="1.5"/>
   <text x="540" y="522" text-anchor="middle" font-weight="bold" fill="#2c3e50">V_secondary ÷ V_primary = turns_secondary ÷ turns_primary = 130 ÷ 1000 ≈ 0.13</text>
-  <text x="540" y="544" text-anchor="middle" font-size="12" fill="#555555">so 230 V → 30 V; power in ≈ power out → current steps up 7.7×: about 1.3 A in, 10 A out</text>
+  <text x="540" y="544" text-anchor="middle" font-size="12" fill="#555555">so 230 V → 30 V; power in ≈ power out → current steps up 7.7×: about 1.3 A in (idealised), 10 A out</text>
 
   <!-- physics and safety notes -->
   <text x="540" y="576" text-anchor="middle" font-size="12" fill="#555555">The primary’s AC makes the iron field grow, shrink and reverse 50 times a second; the changing field induces</text>

@@ -33,7 +33,7 @@
     <line x1="252" y1="412" x2="288" y2="412" stroke="#2c3e50" stroke-width="2.5"/>
     <line x1="259" y1="419" x2="281" y2="419" stroke="#2c3e50" stroke-width="2"/>
     <line x1="265" y1="425" x2="275" y2="425" stroke="#2c3e50" stroke-width="1.5"/>
-    <text x="270" y="446" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
+    <text x="296" y="422" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
 
     <!-- current path (drawn over the wires) -->
     <polyline points="80,265 200,265 200,150 270,150 270,380 340,380 340,265 460,265"
@@ -120,7 +120,7 @@
     <line x1="252" y1="412" x2="288" y2="412" stroke="#2c3e50" stroke-width="2.5"/>
     <line x1="259" y1="419" x2="281" y2="419" stroke="#2c3e50" stroke-width="2"/>
     <line x1="265" y1="425" x2="275" y2="425" stroke="#2c3e50" stroke-width="1.5"/>
-    <text x="270" y="446" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
+    <text x="296" y="422" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
 
     <!-- current path -->
     <polyline points="460,265 340,265 340,150 270,150 270,380 200,380 200,265 80,265"

@@ -1,7 +1,7 @@
 # Bench Power Supply: learning KiCad and power electronics by building one
 
 Goal: design and simulate a lab bench power supply, **0–30 V, 0–10 A, constant voltage and
-constant current**, fed from 220 V mains. We'll learn KiCad and power electronics one small lesson
+constant current**, fed from 230 V mains. We'll learn KiCad and power electronics one small lesson
 at a time along the way. Every circuit runs in KiCad's built-in simulator (ngspice).
 
 Software: KiCad 7.0.11 (Linux Mint package), which has ngspice built in.
@@ -35,7 +35,7 @@ tools/        helper scripts used to build and check the reference circuits
 
 ## Rules for this project
 
-- Everything we design runs **below 50 V**. The 220 V side is only ready-made, enclosed, certified parts.
+- Everything we design runs **below 50 V**. The 230 V side is only ready-made, enclosed, certified parts.
 - Every real part must be buyable in South Africa (Communica, Mantech, RS Components SA, PiShop,
   Micro Robotics, DigiKey ZA, Mouser ZA), with shop, part code, price and the date it was checked.
 

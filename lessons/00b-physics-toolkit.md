@@ -28,7 +28,7 @@ they drift at about **half a millimetre per second**.
 
 Yet a lamp lights the instant you flip the switch. That's because the wire is already **full** of
 electrons, like a hose already full of water: push at one end and water comes out the other end straight away.
-The *push* travels at nearly the speed of light, even though each electron moves slowly.
+The *push* travels at a large fraction of the speed of light (roughly 0.6–0.8c in a cable), even though each electron moves slowly.
 
 **Direction:** by an old convention, current is drawn flowing from **+ to −**. Electrons actually move
 the other way. It makes no difference to any calculation, so we always use the convention.
@@ -97,6 +97,8 @@ Cover the one you want in this triangle to see the formula:
 | 2.5 mm² (house plug circuit) | 0.0067 | 0.07 V | 0.7 W |
 | 4 mm² | 0.0042 | 0.04 V | 0.4 W |
 
+> **Caution:** this table is about voltage drop and heat, not a current rating. A wire's safe current (its ampacity) also depends on its insulation and on how it's bundled or cooled — check the insulation rating before running 10 A through thin wire.
+
 **Temperature matters too.** Copper's resistance rises about **0.4 % per °C**, so a wire 50 °C hotter has
 about 20 % more resistance.
 
@@ -123,7 +125,7 @@ ones, and wire wound on a ceramic core for power ones. Each has three numbers:
 Check it on the Lesson 0 circuit. Going around the loop: +12 V (rise in the source), −4 V (drop in R1),
 −8 V (drop in R2). **12 − 4 − 8 = 0** ✓.
 
-**Ohm's law + Kirchhoff's two laws solve any resistor circuit.** That's literally what the simulator does:
+**Ohm's law + Kirchhoff's two laws solve any resistor circuit.** That's essentially what the simulator does:
 it writes these equations for every junction and solves them all at once.
 
 ---
@@ -174,7 +176,7 @@ a smaller copy of the output voltage, always exactly in proportion. Two resistor
 **R1 = 11 × R2**. Pick R2 = 10 kΩ, so R1 = 110 kΩ (an E24 value ✓).
 
 - Current: 30 V ÷ 120 kΩ = 0.25 mA. Heat in R1: (0.00025)² × 110 000 = 0.007 W. Nothing.
-- Why not 11 Ω and 1 Ω? Same ratio, but 30 ÷ 12 = 2.5 A flows, and that's 75 W of heat!
+- Why not 11 Ω and 1 Ω? Same ratio, but 30 ÷ 12 = 2.5 A flows, and that's 75 W of heat in total (68.8 W in R1 and 6.3 W in R2)!
 - Why not 11 MΩ and 1 MΩ? Then the tiny currents drawn by whatever you connect, and stray leakage,
   would upset it. Somewhere between 1 kΩ and 100 kΩ is the usual sweet spot.
 
@@ -191,12 +193,16 @@ identical dividers on 30 V:
 | c | a 10 kΩ load (R2 becomes 10k ∥ 10k = 5k) | 1.304 V | 1.304 V |
 
 > **Rule of thumb:** whatever you connect to a divider should be at least **10×**, better **100×**, the
-> bottom resistor. Op-amp inputs draw almost nothing (like 1000 MΩ), which is exactly why we use them.
+> bottom resistor. In our 10 kΩ divider on 30 V, a 100 kΩ load drags the output down by about 8.4 %
+> (to 2.29 V instead of 2.50 V), and a 1 MΩ load by about 0.9 % (to 2.48 V). Op-amp inputs draw almost
+> nothing — but how little depends on the input type: a BJT-input op-amp like the LM741 is about 2 MΩ
+> with ~80 nA of bias current, while a CMOS-input op-amp can be GΩs. Even 80 nA through the divider's
+> ~9.2 kΩ Thévenin resistance gives only ~0.7 mV of error, which is exactly why we use them.
 
 And because it's just a ratio, the divider is **straight-line**: double the input, double the output.
 Here it is swept from 0 to 30 V:
 
-![Divider output against input](img/00b-divider-sweep.png)
+![Divider output against input: three straight lines from the origin; the loaded (10 kΩ) line ends at only 1.304 V at 30 V in](img/00b-divider-sweep.png)
 
 ![Divider schematic](img/00b-divider-sch.png)
 
@@ -238,7 +244,7 @@ Lead resistance looks tiny, but at 10 A it isn't. The simulation `kicad/00b-lead
 
 ![Test lead schematic](img/00b-leads-sch.png)
 
-The supply's meter says 5.00 V, but with thin leads the load gets only about 4.4 V, and the leads get warm.
+The supply's meter says 5.00 V, but with thin leads the load gets only about 4.4 V, and each thin lead dissipates about 2.6 W per metre — enough to get noticeably warm.
 That's why good bench supplies come with thick, short leads. Some even have extra **sense** wires that
 measure the voltage right at the load.
 
@@ -259,11 +265,11 @@ part of resistance. And just like resistors in series, the θ values along the h
  (the "junction")        (the metal tab)   (insulating pad)   (the fins)
 ```
 
-Silicon must stay below **150 °C**, and below about **110 °C** for a long life.
+Each chip has its own maximum junction temperature (Tj,max) — examples are 125 °C, 150 °C and 175 °C depending on the device — and below about **110 °C** is a common design target for a long life.
 
 **Worked example.** A transistor in a TO-220 package (the common one with a metal tab) makes 2 W of heat, in a 30 °C room.
 
-- **No heatsink:** θ ≈ 62 °C/W (from the datasheet). Rise = 2 × 62 = 124 °C, so the chip is at
+- **No heatsink:** θJA ≈ 62 °C/W for a TO-220 without a heatsink (an example datasheet figure — θJA depends on the board's copper and on airflow). Rise = 2 × 62 = 124 °C, so the chip is at
   30 + 124 = **154 °C. Too hot, it will fail.**
 - **On a small heatsink:** θ_jc 1.5 + pad 0.5 + heatsink 5 = 7 °C/W. Rise = 2 × 7 = 14 °C, so
   **44 °C. Fine.**
@@ -285,11 +291,11 @@ heatsink itself. That's a massive finned block with a strong fan. **This is the 
 3. **A sweep:** in the simulator, **Sim Command… → DC Transfer** tab. Pick source **V1**, start **0**,
    stop **30**, step **0.5**, then OK and **Run**. Click **Probe** and then the `sense_a` wire.
    You get the straight line from section 6.
-4. **Leads:** open `kicad/00b-leads/leads.kicad_pro` and run it. Try 4 mm² leads: what's the
-   resistance per metre? Put that in and see how close to 5 V the load gets.
+4. **Leads:** open `kicad/00b-leads/leads.kicad_pro` and run it. Try 4 mm² leads: change **both** leads
+   of one of the two circuits to 4 mm² — what's the resistance per metre now? Put that in and see how close to 5 V the load gets.
 
 **Typing values in KiCad:** use letters for the size: `k` = kilo (×1000), `M` = mega (×1 000 000),
-`m` = milli (÷1000), `u` = micro (÷1 000 000). **Capital M and small m are a million million apart**, so
+`m` = milli (÷1000), `u` = micro (÷1 000 000). **Capital M and small m are a billion apart (10⁹)**, so
 check them. (Inside the simulator's own language, SPICE, a plain `M` means *milli* and mega is written
 `Meg`. That's a famous trap, but KiCad 7 converts `1M` to `1Meg` for you; we checked it.)
 

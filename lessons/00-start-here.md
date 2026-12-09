@@ -6,7 +6,7 @@
 
 ## What we are building
 
-A lab bench power supply: plug it into the 220 V wall socket, turn two knobs, and get
+A lab bench power supply: plug it into the 230 V wall socket, turn two knobs, and get
 any voltage from **0 to 30 V** and any current limit from **0 to 10 A** at the output.
 
 It does two jobs, and every bench supply works this way:
@@ -82,7 +82,7 @@ The source supplies 12 V × 2 A = 24 W. 16 W does the job and 8 W warms the room
 **This little circuit is already a power supply.** We took 12 V and made 8 V out of it by
 "throwing away" 4 V in a series part. A **linear regulator** does exactly this. It's the
 part in most simple power supplies. The only difference is that a linear regulator uses a
-**transistor** as the series part, and it adjusts itself all the time to keep the output steady.
+**transistor** as the series part, and with feedback it adjusts itself all the time to keep the output steady.
 The heat rule doesn't change:
 
 > **Heat in a series part = (voltage across it) × (current through it)**
@@ -104,8 +104,8 @@ smooths the bursts into a steady flow.
 - A fully shut switch has no current through it, so voltage × current = 0.
 
 Either way it makes almost no heat. If the switch is open 40 % of the time, you get about 40 %
-of the input voltage out, after smoothing. The "bucket" is an **inductor** (a coil of wire) plus
-a **capacitor**. This circuit is a **buck converter**. Good ones are 90 to 95 % efficient. The price:
+of the input voltage out, after smoothing (ideal, lossless, continuous-conduction). The "bucket" is an **inductor** (a coil of wire) plus
+a **capacitor**. This circuit is a **buck converter**. Good ones can be 90 to 95 % efficient at favourable step-down ratios; a hard step like 40 V to 5 V at 10 A is less favourable (the table in section 4 assumes ~85 %). The price:
 the output has a little leftover ripple and electrical noise from the switching, and it's harder to design.
 
 ---
@@ -115,7 +115,7 @@ the output has a little leftover ripple and electrical noise from the switching,
 30 V × 10 A = **300 W** of output. That's a lot. Now see what a plain linear supply would do.
 
 To give 30 V out at 10 A, the input has to sit a few volts higher: about **40 V**. That leaves
-room for the regulator, the ripple (lesson 1) and the days when mains sags below 220 V.
+room for the regulator, the ripple (lesson 1) and the days when mains sags below 230 V.
 
 Now set the knobs to **5 V at 10 A**:
 
@@ -125,16 +125,16 @@ Now set the knobs to **5 V at 10 A**:
 
 Worst case is a **short circuit** at the output with the current limit at 10 A. The output is 0 V,
 so the series part drops all 40 V: **400 W of heat**. That's a small room heater inside a box.
-One big power transistor can safely shed maybe 50 to 80 W, even on a good heatsink. So you'd need
+One big power transistor can safely shed only so much heat — Lesson 0b adds up the thermal resistances in series (chip, pad, heatsink), and even on a good heatsink a few tens of watts per device is the practical limit. So you'd need
 6 to 8 of them on a huge heatsink with a fan, fed by a transformer weighing 6 to 8 kg.
 
-**The usual answers:**
+**The usual answers** (the buck rows' heat figures assume the buck is ~85 % efficient — an illustrative figure for a hard 40 V to 5 V step; see section 3):
 
 | Approach | How | Heat at 5 V / 10 A | Notes |
 |---|---|---|---|
 | A. Plain linear | Transformer, rectifier, big series transistors | ~350 W | Simple idea, huge heatsink. Only sensible up to about 3 A. |
-| B. **Switcher + linear** (the block diagram above) | A buck converter makes "output + 3 V", then a linear stage drops the last 3 V | ~30 W linear + ~10–25 W buck | Clean output, modest heat. How good lab supplies are made. |
-| C. Buck converter only | The buck converter does the CV/CC control itself | ~20–30 W | Smallest and cheapest. More ripple and noise. Most cheap modules work this way. |
+| B. **Switcher + linear** (the block diagram above) | A buck converter makes "output + 3 V", then a linear stage drops the last 3 V | ~30 W linear + ~14 W buck | Clean output, modest heat. How good lab supplies are made. |
+| C. Buck converter only | The buck converter does the CV/CC control itself | ~9 W | Smallest and cheapest. More ripple and noise. Most cheap modules work this way. |
 
 We'll **learn all the pieces** (rectifier, linear regulator, control loops, buck converter) at small,
 safe sizes first, then put **B** (or **C**, if you prefer) together at full size.
@@ -143,10 +143,11 @@ safe sizes first, then put **B** (or **C**, if you prefer) together at full size
 
 ## 5. A first word on safety (more in a later lesson)
 
-220 V AC from the wall can kill, and a 10 A supply can start a fire. Our rule for this project:
-**we don't design or wire the 220 V side ourselves.** It comes from a ready-made, enclosed,
-certified part: either a mains transformer with proper insulation, or a ready-made isolated
-supply module. The fuse, switch and earth wire get their own lesson. Everything we design runs
+230 V AC from the wall can kill, and a 10 A supply can start a fire. Our rule for this project:
+**we don't design or wire the 230 V side ourselves.** It comes from a ready-made, enclosed,
+certified part: either a certified enclosed supply, or a safety-isolation transformer in an
+earthed enclosure with a fused primary. A bare transformer primary is still mains wiring
+(Lesson 6). The fuse, switch and earth wire get their own lesson. Everything we design runs
 **below 50 V**, the green area in the block diagram.
 
 ---
@@ -256,8 +257,8 @@ compare with is in `kicad/00-hello-reference/`. It was checked in the simulator:
 **Simulate it**
 
 12. Menu **Inspect → Simulator…**. A new window opens.
-13. In the simulator window, open the **Simulation** menu and choose **Sim Command…**
-    (or click the gear button). Pick the **Operating Point** tab and click **OK**.
+13. In the simulator window, open the **Simulation** menu and choose **Settings…**
+    (or click the gear button — the "Sim Command" button — to open the same dialog). Pick the **Operating Point** tab and click **OK**.
     ("Operating point" means: work out the steady DC voltages and currents.)
 14. Click **Run Simulation** (the green ▶ button).
 15. The text box at the bottom shows **Simulation results:** with every voltage and current.
@@ -268,14 +269,14 @@ compare with is in `kicad/00-hello-reference/`. It was checked in the simulator:
 
 **Now a graph**
 
-16. **Sim Command…** again, pick the **Transient** tab (a "movie over time"), set
+16. **Settings…** (the gear button) again, pick the **Transient** tab (a "movie over time"), set
     **Time step** `10u` (10 microseconds) and **Final time** `10m` (10 milliseconds), then **OK**,
     then **Run Simulation**.
 17. Click the **Probe** button, then click the `out` wire in your schematic. A flat line at 8 V appears.
     Click a pin of R2 to plot its current. You'll see 2 A.
 
 Nothing moves over time here, since it's a battery and two resistors, so the lines are flat. In
-Lesson 1 they won't be.
+later lessons they won't be.
 
 **If something goes wrong**
 
@@ -285,13 +286,15 @@ Lesson 1 they won't be.
   ground is missing or is a GND symbol instead of the **0** symbol. Zoom in and check every pin's
   circle has disappeared.
 - Compare with the reference: open `kicad/00-hello-reference/hello.kicad_pro`, or just look at
-  `kicad/00-hello-reference/hello.png`.
+  the picture:
+
+  ![Hello circuit: V1 12 V source, R1 2 Ω in series, R2 4 Ω load to ground](img/00-hello-sch.png)
 
 ---
 
 ## 9. Check yourself
 
-Answer these before Lesson 1. Work each one out by hand first, then change the value in KiCad and
+Answer these before Lesson 0b. Work each one out by hand first, then change the value in KiCad and
 re-run to see if you were right.
 
 1. Change **R2 to 2 Ω**. What's the voltage at `out`, the current, and the heat in R1?
@@ -299,5 +302,5 @@ re-run to see if you were right.
    and how hot does it get?
 3. In your own words: why does a linear regulator get hotter when you set the output voltage *lower*?
 
-Next, Lesson 1: from the wall's AC to DC. Transformer, bridge rectifier and smoothing capacitor:
+Next: [Lesson 0b, the physics toolkit](00b-physics-toolkit.md) — what's really flowing (charge), and how to calculate any resistor circuit by hand. Lesson 1 follows after 0b: from the wall's AC to DC. Transformer, bridge rectifier and smoothing capacitor:
 ripple, the big current spikes in the diodes, and the switch-on surge.

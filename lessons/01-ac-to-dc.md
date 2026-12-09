@@ -7,7 +7,7 @@ else (regulator, control loops) works from that. The wall socket gives us **230 
 turns one into the other with three parts:
 
 ```
- 230 V AC  ->  [ transformer ]  ->  30 V AC  ->  [ bridge rectifier ]  ->  bumpy DC  ->  [ capacitor ]  ->  ~38 V DC, small ripple
+ 230 V AC  ->  [ transformer ]  ->  30 V AC  ->  [ bridge rectifier ]  ->  bumpy DC  ->  [ capacitor ]  ->  ~35 V DC loaded
  (mains)        steps down,                       4 diodes: flips the                     charge tank:
                 isolates                          negative halves up                      fills up the gaps
 ```
@@ -68,13 +68,16 @@ whichever coil it's in. That gives the transformer rule:
 For 230 V → 30 V the ratio is 30/230, so for every 1000 turns on the primary there are about 130 turns on the secondary.
 
 **Power in ≈ power out** (good transformers are 90 to 98 % efficient). So if the voltage goes **down** by 7.7×,
-the current goes **up** by 7.7×: 10 A on the secondary is only about 1.3 A from the mains.
+the current goes **up** by 7.7×: 10 A on the secondary is only about 1.3 A from the mains. At 90–98 %
+efficiency that's really 1.3–1.45 A for a resistive load — and for our spiky rectifier load the primary RMS
+current is about 2.3 A (Part F).
 
 **Why it only works with AC:** steady DC makes a steady field, and a field that doesn't change induces nothing.
 
-**Why it's the safety hero:** the secondary has **no wire connection to the mains**. You can touch the 30 V
-side without completing a path to the mains. That's called **isolation**, and it's why we only design on the
-secondary side.
+**Why it's the safety hero:** the secondary has **no wire connection to the mains**. That's called
+**isolation**, and it's why we only design on the secondary side: it removes the mains shock path. But the
+30 V rail is still **live energy** — it can deliver a damaging short-circuit current, and the capacitor holds
+about 38 J (Part E). Before touching or working on it, **discharge the capacitor and verify 0 V** with a meter.
 
 ![Transformer: two coils on one iron core, no wire between them](img/01c-transformer.svg)
 
@@ -88,6 +91,12 @@ secondary side.
 > **In the simulator** we don't model the mains or the iron core. We draw the **secondary only**, as a 50 Hz
 > sine source plus a small resistor standing in for the winding's copper resistance. It's honest, simple, and
 > keeps 230 V out of our drawings.
+
+One reconciliation: the simulator's source is a **30 V RMS EMF behind 0.1 Ω** (`ampl = 42.43`). A bought
+"30 V" transformer is rated **at full resistive load**, so with the ~6 % regulation here (0.1 Ω drops about
+6 % at full load) its EMF would be about **31.8–32 V**. Rerunning the full-size simulation at 32 V gives an
+average of **37.7 V** and a trough of **37.0 V** — a real rail about 2 V higher. Our 30 V simulation is
+therefore **conservative**.
 
 ---
 
@@ -131,7 +140,7 @@ the current's path, and during the current spikes (Part F) each drops 1 to 1.4 V
 **6 W per diode, 24 W for the whole bridge** at 9.3 A. A big bridge rectifier must be bolted to a heatsink.
 
 **What to look for when buying one:**
-- **Current rating**, with a good margin above your average current (and it must survive the spikes in Part E).
+- **Current rating**, with a good margin above your average current (and it must survive the spikes in Part F).
 - **Reverse voltage rating** of at least **2×** the peak AC it will see. Ours sees about 42 V, so 100 V or more,
   and 200 V+ costs almost nothing extra.
 
@@ -202,7 +211,9 @@ I × Δt ÷ C. A bigger C means a smaller fall. **A capacitor resists quick chan
 exactly what smoothing needs.
 
 Energy stored: **E = ½ × C × V²**. A 47 000 µF capacitor at 40 V holds ½ × 0.047 × 40² = **38 J**. That's
-enough to weld a screwdriver tip if you short it, so treat big charged capacitors with respect.
+enough to weld a screwdriver tip if you short it, so treat big charged capacitors with respect — and make it
+a habit: **discharge it through a resistor, then verify 0 V with a meter before touching or working on the
+circuit**, even though the transformer has isolated you from the mains.
 
 **Big capacitors are "electrolytic" and have a + leg and a − leg** (in KiCad: the symbol `C_Polarized`,
 with a + sign). Connected backwards, they heat up and can burst. They also have a **voltage rating** that
@@ -239,7 +250,7 @@ simulator found. **The simple formula errs on the safe side**, which is what you
 
 ![One 10 ms recharge cycle of the smoothing capacitor](img/01c-ripple-zoom.png)
 
-*Near each AC peak the diodes refill the capacitor (≈ 3.3 ms); for the rest of the 10 ms it alone feeds the load.*
+*Near each AC peak the diodes refill the capacitor (≈ 3.3 ms); for the rest of the 10 ms it alone feeds the load — an idealised sketch drawn from the simulation's numbers, not a simulator trace.*
 
 **Why ripple matters:** the regulator after this needs a few volts of headroom at the **bottom** of the
 ripple, not the average. A big ripple wastes voltage and makes more heat in the regulator.
@@ -251,12 +262,18 @@ ripple, not the average. A big ripple wastes voltage and makes more heat in the 
 Full size, first guess: 30 V × 1.414 = 42.4 V peak, minus 2 × 1 V for the diodes, minus 1 V of
 half-ripple ≈ **39 V**.
 
-**The simulator says 35.3 V.** Where did the missing volts go? Into the current **spikes** (Part F).
-The diodes don't carry a gentle 10 A. They carry short bursts of about **43 A**, and at 43 A:
-- each diode drops about 1.4 V, not 1 V, so 2.8 V for the pair;
-- the winding resistance drops 43 A × 0.1 Ω = **4.3 V**.
+**The simulator says 35.3 V average.** Where did the missing volts go? Into the current **spikes** (Part F).
+The diodes don't carry a gentle 10 A. They carry short bursts of about **43 A**, and at the instant of maximum
+current (42.7 A) `dc_plus` is only about **35.3 V**: 42.43 V peak − 2 × 1.41 V diode drops − 42.7 A × 0.1 Ω
+winding drop (4.3 V). But that 35.3 V is an *instantaneous* value at peak current, not the average. The
+capacitor keeps charging after the current peak, and its own voltage peak, **35.97 V**, occurs near the **end**
+of conduction, when the diode and winding drops are small. Then it sags through the ripple until the next
+top-up, so:
 
-42.4 − 2.8 − 4.3 ≈ 35.3 V. *This is exactly why we simulate:* the easy sum missed something real.
+> **Average DC ≈ peak − ½ ripple = 35.97 − 0.68 = 35.29 V** (simulator)
+
+*This is exactly why we simulate:* the easy sum above lands near 35.3 V, but for the wrong reason — at the
+wrong instant.
 
 **What it means for our design:** the regulator after this needs about 3 V of headroom at the **bottom** of
 the ripple: 34.6 V − 3 V ≈ **31.6 V** maximum output. That's just enough for 30 V at normal mains. But when
@@ -265,7 +282,11 @@ the mains sags 10 %, everything shrinks and we'd only manage about 27 V. A real 
 
 ![Small rectifier: AC in, DC out](img/01a-wave.png)
 
+*Both of these figures show the **small 12 V case**, not the full-size 30 V supply discussed above.*
+
 ![10 000 µF vs 47 000 µF](img/01b-cap-compare.png)
+
+*10 000 µF vs 47 000 µF ripple, also in the small 12 V case.*
 
 ---
 
@@ -291,14 +312,24 @@ and the capacitor carries the load on its own.
 **Consequences** (this is real-world power electronics):
 
 1. **Transformer size.** Heating goes as current² (Lesson 0b), and spiky current heats the windings much more
-   than smooth current of the same average. The winding's RMS current is **17.8 A** for 10 A of DC, so the
-   transformer must be rated about **530 VA** (30 V × 17.8 A), even though the DC side delivers only about **330 W** (35.3 V × 9.3 A). Rule of thumb:
-   **transformer VA ≈ 1.6 to 1.8 × DC watts** with a capacitor after the bridge.
+   than smooth current of the same average. The winding's RMS current is **17.8 A** for 9.3 A of DC — **1.9×**
+   the DC load current. The usual rule of thumb for a bridge with a capacitor-input filter is that the
+   **secondary RMS current is about 1.6–1.8× the DC load current**. So size the transformer by VA =
+   V_RMS × I_RMS = 30 V × 17.8 A ≈ **534 VA**, even though the DC side delivers only about **330 W**
+   (35.3 V × 9.3 A). (534 VA happens to be only ~1.6× those DC watts here, because V_DC ÷ V_secondary ≈ 1.18
+   offsets the current ratio — don't use "VA ≈ 1.6–1.8 × DC watts" as a general rule.)
 2. **Diodes** must handle the repeated peaks (datasheets give a "peak repetitive" and a "surge" current).
-3. **Capacitor heat.** The capacitor's charge and discharge currents (**15 A RMS** in the simulation) flow through its own
+3. **Capacitor heat.** The capacitor's charge and discharge currents (**15.2 A RMS** in the simulation) flow through its own
    small internal resistance and warm it up. Capacitors have a **ripple current rating**. Exceed it and they dry
    out and die early. This is why big supplies use **several capacitors in parallel**: the current, and the heat,
-   are shared.
+   are shared. Note the simulated capacitor is **ideal (no ESR)**. Real 47 mF parts have roughly **10–19 mΩ** of
+   ESR, which at 15.2 A RMS means about **2–4 W** dissipated in the can, plus a **0.3–0.6 V** ESR ripple step at
+   each charge peak. Choose a ripple-current rating of at least about **2× the average DC current** (≈ **19 A**
+   here).
+
+![Full-size rectifier schematic](img/01b-sch.png)
+
+*Full-size schematic behind Parts E–G: 30 V source behind 0.1 Ω, bridge, 47 000 µF capacitor and 3.8 Ω load.*
 
 ---
 
@@ -315,10 +346,14 @@ happens to close at the very peak of the AC (worst luck), the first gulp is huge
 
 ![Inrush at switch-on](img/01b-inrush.png)
 
-The capacitor is full after about 30 to 35 ms (two or three mains cycles). In a real build, this is handled by:
-- a **slow-blow (time-delay) fuse** that tolerates the short surge,
+The capacitor is **95 % charged in 30–35 ms**; it is fully settled into its final ripple band after about
+**80 ms (~4 cycles)** (there is still a 55 A spike at 40 ms). In a real build, this is handled by:
+- a **slow-blow (time-delay) fuse** that tolerates the short surge;
 - an **NTC thermistor** (a resistor that starts at a few ohms when cold and drops to almost nothing once warm)
-  in series, or a **soft-start relay** that shorts out a resistor after a moment.
+  in series. Use a **power-rated inrush NTC**, placed where it stays warm, and remember its limits: its hot
+  resistance still dissipates some power, a **hot restart gives little limiting**, and it **may cool at light
+  load** and lose its protection. It does not replace the fuse;
+- or a **soft-start relay** that shorts out a resistor after a moment — preferred for repeated switching.
 
 (Big transformers, toroidal ones especially, also draw their own magnetising surge on the mains side. That's a
 Lesson 6 topic.)
@@ -407,9 +442,11 @@ The full AC wave appears *between* `ac_a` and `ac_b`. The picture above (`01a-wa
 1. 24 × 1.414 = **33.9 V peak**. After the bridge about 33.9 − 2 = **31.9 V** at light load (less under load).
 2. C = I ÷ (2 × f × ΔV) = 5 ÷ (100 × 1) = 0.05 F = **50 000 µF** (in practice 2 × 22 000 µF + a bit, or 3 × 22 000 µF).
 3. Because the current comes in **spikes**. Heating goes with current², so the RMS current in the winding is
-   much higher than the 10 A average (Part F). Size it at about 1.6 to 1.8 × the DC watts, so **500 to 550 VA**.
-4. **Yes.** A diode in a bridge sees at most about the AC peak in reverse (42 V, or 47 V with high mains and no
-   load). 100 V gives more than 2× margin.
+   much higher than the 10 A average (Part F) — about 1.6–1.8× the DC load current by the usual rule of thumb
+   (1.9× in our simulation: 17.8 A). Size it by VA = V_RMS × I_RMS = 30 V × 17.8 A ≈ **530 VA**.
+4. **Yes.** A diode in a bridge sees at most about the AC peak in reverse (42 V normally, or **51 V** worst
+   case with high mains and no load: 30 × 1.1 × 1.1 × 1.414 — about **49 V** at the capacitor after the diode
+   drops). 100 V still gives about 2× margin.
 5. With no load, nothing drains the capacitor, so it sits at the full peak. 30 V × 1.1 (no-load) × 1.1 (high mains)
    × 1.414 ≈ **51 V**. So a 50 V capacitor could be overstressed. Choose **63 V** capacitors.
 
