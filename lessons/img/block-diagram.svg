@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c3e50"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="470" fill="#ffffff"/>
+
+  <text x="540" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Bench power supply: 0-30 V, 0-10 A, the big blocks</text>
+
+  <!-- danger zone -->
+  <rect x="8" y="48" width="400" height="140" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="208" y="66" text-anchor="middle" font-weight="bold" fill="#c0392b">220 V side: can kill. Ready-made parts only.</text>
+  <!-- low-voltage zone -->
+  <rect x="414" y="48" width="658" height="140" rx="10" fill="#eef7ee" stroke="#2e7d32" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="743" y="66" text-anchor="middle" font-weight="bold" fill="#2e7d32">Low-voltage side (under 50 V): this is what we design and simulate</text>
+
+  <!-- power path boxes -->
+  <g fill="#f4f6f9" stroke="#34495e" stroke-width="1.5">
+    <rect x="16"  y="78" width="120" height="96" rx="6"/>
+    <rect x="150" y="78" width="120" height="96" rx="6"/>
+    <rect x="284" y="78" width="118" height="96" rx="6"/>
+    <rect x="422" y="78" width="148" height="96" rx="6"/>
+    <rect x="584" y="78" width="148" height="96" rx="6"/>
+    <rect x="746" y="78" width="148" height="96" rx="6"/>
+    <rect x="908" y="78" width="156" height="96" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#2c3e50">
+    <text x="76" y="110"><tspan font-weight="bold">220 V AC</tspan><tspan x="76" dy="18">wall plug</tspan><tspan x="76" dy="18">(mains)</tspan></text>
+    <text x="210" y="110"><tspan font-weight="bold">Protection</tspan><tspan x="210" dy="18">fuse, switch,</tspan><tspan x="210" dy="18">earth wire</tspan></text>
+    <text x="343" y="104"><tspan font-weight="bold">Isolation</tspan><tspan x="343" dy="18">transformer, or</tspan><tspan x="343" dy="18">a ready-made</tspan><tspan x="343" dy="18">supply module</tspan></text>
+    <text x="496" y="104"><tspan font-weight="bold">Rectify + smooth</tspan><tspan x="496" dy="18">AC becomes DC</tspan><tspan x="496" dy="18">about 40 V</tspan><tspan x="496" dy="18" font-size="11" fill="#555">(Lesson 1)</tspan></text>
+    <text x="658" y="104"><tspan font-weight="bold">Pre-regulator</tspan><tspan x="658" dy="18">buck converter</tspan><tspan x="658" dy="18">efficient, rough</tspan><tspan x="658" dy="18" font-size="11" fill="#555">(Lesson 4)</tspan></text>
+    <text x="820" y="104"><tspan font-weight="bold">Linear regulator</tspan><tspan x="820" dy="18">clean, precise,</tspan><tspan x="820" dy="18">gets hot</tspan><tspan x="820" dy="18" font-size="11" fill="#555">(Lesson 2)</tspan></text>
+    <text x="986" y="110"><tspan font-weight="bold">Output</tspan><tspan x="986" dy="18">0-30 V</tspan><tspan x="986" dy="18">0-10 A</tspan></text>
+  </g>
+  <!-- power arrows -->
+  <g stroke="#2c3e50" stroke-width="3" marker-end="url(#a)">
+    <line x1="136" y1="126" x2="148" y2="126"/>
+    <line x1="270" y1="126" x2="282" y2="126"/>
+    <line x1="402" y1="126" x2="420" y2="126"/>
+    <line x1="570" y1="126" x2="582" y2="126"/>
+    <line x1="732" y1="126" x2="744" y2="126"/>
+    <line x1="894" y1="126" x2="906" y2="126"/>
+  </g>
+  <text x="540" y="206" text-anchor="middle" font-size="12" fill="#2c3e50">Thick arrows: the power flowing to your load. Blue arrows: small control signals.</text>
+
+  <!-- control row -->
+  <g fill="#eaf2fb" stroke="#1f6fb2" stroke-width="1.5">
+    <rect x="300" y="262" width="200" height="96" rx="6"/>
+    <rect x="574" y="262" width="250" height="110" rx="6"/>
+    <rect x="860" y="262" width="204" height="96" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#1b4f80">
+    <text x="400" y="290"><tspan font-weight="bold">Front panel</tspan><tspan x="400" dy="18">voltage knob, current knob</tspan><tspan x="400" dy="18">meters: volts and amps</tspan></text>
+    <text x="699" y="288"><tspan font-weight="bold">Control loops (op-amps)</tspan><tspan x="699" dy="18">CV: hold the set voltage</tspan><tspan x="699" dy="18">CC: never pass the set current</tspan><tspan x="699" dy="18" font-size="11" fill="#555">(Lesson 3)</tspan></text>
+    <text x="962" y="290"><tspan font-weight="bold">Measure</tspan><tspan x="962" dy="18">output voltage, and current</tspan><tspan x="962" dy="18">(small "shunt" resistor)</tspan></text>
+  </g>
+  <g stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)">
+    <line x1="500" y1="310" x2="572" y2="310"/>
+    <line x1="860" y1="310" x2="826" y2="310"/>
+    <polyline points="986,176 986,260"/>
+    <polyline points="780,262 780,176"/>
+    <polyline points="640,262 640,176"/>
+  </g>
+  <text x="788" y="236" fill="#1b4f80" font-size="12">sets the output</text>
+  <text x="474" y="236" fill="#1b4f80" font-size="12">"stay about 3 V above the output"</text>
+  <text x="540" y="410" text-anchor="middle" font-size="12" fill="#555">The buck converter does the heavy lifting with little heat. The linear regulator only drops the last few volts,</text>
+  <text x="540" y="428" text-anchor="middle" font-size="12" fill="#555">so its heat stays small, and it cleans up the buck's ripple. This "switcher + linear" pair is how good lab supplies are made.</text>
+  <text x="540" y="452" text-anchor="middle" font-size="11" fill="#888">Simpler alternative (most cheap bench modules): leave out the linear regulator and let the buck converter do the CV/CC control itself.</text>
+</svg>

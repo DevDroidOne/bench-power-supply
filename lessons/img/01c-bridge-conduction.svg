@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <rect width="1120" height="650" fill="#ffffff"/>
+  <text x="560" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Lesson 1 (D): the bridge — both half-cycles push current through the load the same way</text>
+
+  <!-- ==================== panel 1: ac_a is positive ==================== -->
+  <g transform="translate(0,70)">
+    <text x="270" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Half-cycle 1: ac_a is positive</text>
+    <text x="270" y="50" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">ac_a → D1 → dc_plus → load → ground → D4 → ac_b</text>
+
+    <!-- base wiring -->
+    <g stroke="#2c3e50" stroke-width="2" fill="none">
+      <line x1="80" y1="265" x2="200" y2="265"/>
+      <line x1="340" y1="265" x2="460" y2="265"/>
+      <line x1="200" y1="150" x2="340" y2="150"/>
+      <line x1="200" y1="380" x2="340" y2="380"/>
+      <line x1="270" y1="150" x2="270" y2="100"/>
+      <line x1="270" y1="380" x2="270" y2="412"/>
+      <line x1="270" y1="150" x2="270" y2="178"/>
+      <line x1="270" y1="242" x2="270" y2="380"/>
+      <polyline points="80,265 80,430 124,430"/>
+      <polyline points="176,430 460,430 460,265"/>
+    </g>
+    <!-- load -->
+    <rect x="254" y="178" width="32" height="64" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+    <text x="238" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">+</text>
+    <text x="238" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#34495e">−</text>
+    <text x="296" y="215" font-size="12.5" fill="#2c3e50">load</text>
+    <!-- AC source -->
+    <circle cx="150" cy="430" r="26" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M136,430 q7,-13 14,0 q7,13 14,0" stroke="#2c3e50" stroke-width="1.8" fill="none"/>
+    <text x="150" y="472" text-anchor="middle" font-size="12" fill="#555555">50 Hz AC (transformer secondary)</text>
+    <!-- ground symbol -->
+    <line x1="252" y1="412" x2="288" y2="412" stroke="#2c3e50" stroke-width="2.5"/>
+    <line x1="259" y1="419" x2="281" y2="419" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="265" y1="425" x2="275" y2="425" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="270" y="446" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
+
+    <!-- current path (drawn over the wires) -->
+    <polyline points="80,265 200,265 200,150 270,150 270,380 340,380 340,265 460,265"
+              stroke="#ff7f0e" stroke-width="4.5" fill="none" opacity="0.9" stroke-linejoin="round"/>
+
+    <!-- diodes: D2 and D3 off (grey), D1 and D4 conducting (red) -->
+    <g stroke="#9aa4af" stroke-width="2" fill="#b8c2cc">
+      <line x1="340" y1="265" x2="340" y2="221"/>
+      <polygon points="327,221 353,221 340,193"/>
+      <line x1="327" y1="193" x2="353" y2="193"/>
+      <line x1="340" y1="193" x2="340" y2="150"/>
+      <line x1="200" y1="380" x2="200" y2="336"/>
+      <polygon points="187,336 213,336 200,308"/>
+      <line x1="187" y1="308" x2="213" y2="308"/>
+      <line x1="200" y1="308" x2="200" y2="265"/>
+    </g>
+    <g stroke="#c0392b" stroke-width="3" fill="#c0392b">
+      <line x1="200" y1="265" x2="200" y2="221"/>
+      <polygon points="187,221 213,221 200,193"/>
+      <line x1="187" y1="193" x2="213" y2="193"/>
+      <line x1="200" y1="193" x2="200" y2="150"/>
+      <line x1="340" y1="380" x2="340" y2="336"/>
+      <polygon points="327,336 353,336 340,308"/>
+      <line x1="327" y1="308" x2="353" y2="308"/>
+      <line x1="340" y1="308" x2="340" y2="265"/>
+    </g>
+    <text x="168" y="212" text-anchor="end" font-weight="bold" fill="#2c3e50">D1</text>
+    <text x="168" y="327" text-anchor="end" font-weight="bold" fill="#2c3e50">D3</text>
+    <text x="372" y="212" font-weight="bold" fill="#2c3e50">D2</text>
+    <text x="372" y="327" font-weight="bold" fill="#2c3e50">D4</text>
+
+    <!-- direction arrows on the current path -->
+    <g fill="#ff7f0e">
+      <polygon points="132,258 150,265 132,272"/>
+      <polygon points="193,246 200,232 207,246"/>
+      <polygon points="232,143 250,150 232,157"/>
+      <polygon points="263,156 270,170 277,156"/>
+      <polygon points="263,322 270,336 277,322"/>
+      <polygon points="302,373 320,380 302,387"/>
+      <polygon points="333,294 340,280 347,294"/>
+      <polygon points="392,258 410,265 392,272"/>
+    </g>
+
+    <!-- nodes -->
+    <circle cx="80" cy="265" r="3.5" fill="#2c3e50"/>
+    <circle cx="460" cy="265" r="3.5" fill="#2c3e50"/>
+    <circle cx="270" cy="150" r="3.5" fill="#2c3e50"/>
+    <circle cx="270" cy="380" r="3.5" fill="#2c3e50"/>
+    <text x="270" y="86" text-anchor="middle" font-weight="bold" fill="#2c3e50">dc_plus</text>
+    <text x="80" y="240" text-anchor="middle" font-weight="bold" fill="#2c3e50">ac_a</text>
+    <text x="460" y="240" text-anchor="middle" font-weight="bold" fill="#2c3e50">ac_b</text>
+    <text x="80" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#c0392b">+</text>
+    <text x="460" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#34495e">−</text>
+  </g>
+
+  <!-- ==================== panel 2: ac_b is positive ==================== -->
+  <g transform="translate(560,70)">
+    <text x="270" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Half-cycle 2: ac_b is positive</text>
+    <text x="270" y="50" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">ac_b → D2 → dc_plus → load → ground → D3 → ac_a</text>
+
+    <!-- base wiring -->
+    <g stroke="#2c3e50" stroke-width="2" fill="none">
+      <line x1="80" y1="265" x2="200" y2="265"/>
+      <line x1="340" y1="265" x2="460" y2="265"/>
+      <line x1="200" y1="150" x2="340" y2="150"/>
+      <line x1="200" y1="380" x2="340" y2="380"/>
+      <line x1="270" y1="150" x2="270" y2="100"/>
+      <line x1="270" y1="380" x2="270" y2="412"/>
+      <line x1="270" y1="150" x2="270" y2="178"/>
+      <line x1="270" y1="242" x2="270" y2="380"/>
+      <polyline points="80,265 80,430 124,430"/>
+      <polyline points="176,430 460,430 460,265"/>
+    </g>
+    <!-- load -->
+    <rect x="254" y="178" width="32" height="64" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+    <text x="238" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">+</text>
+    <text x="238" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#34495e">−</text>
+    <text x="296" y="215" font-size="12.5" fill="#2c3e50">load</text>
+    <!-- AC source -->
+    <circle cx="150" cy="430" r="26" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M136,430 q7,-13 14,0 q7,13 14,0" stroke="#2c3e50" stroke-width="1.8" fill="none"/>
+    <text x="150" y="472" text-anchor="middle" font-size="12" fill="#555555">50 Hz AC (transformer secondary)</text>
+    <!-- ground symbol -->
+    <line x1="252" y1="412" x2="288" y2="412" stroke="#2c3e50" stroke-width="2.5"/>
+    <line x1="259" y1="419" x2="281" y2="419" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="265" y1="425" x2="275" y2="425" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="270" y="446" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2c3e50">ground (0)</text>
+
+    <!-- current path -->
+    <polyline points="460,265 340,265 340,150 270,150 270,380 200,380 200,265 80,265"
+              stroke="#ff7f0e" stroke-width="4.5" fill="none" opacity="0.9" stroke-linejoin="round"/>
+
+    <!-- diodes: D1 and D4 off (grey), D2 and D3 conducting (red) -->
+    <g stroke="#9aa4af" stroke-width="2" fill="#b8c2cc">
+      <line x1="200" y1="265" x2="200" y2="221"/>
+      <polygon points="187,221 213,221 200,193"/>
+      <line x1="187" y1="193" x2="213" y2="193"/>
+      <line x1="200" y1="193" x2="200" y2="150"/>
+      <line x1="340" y1="380" x2="340" y2="336"/>
+      <polygon points="327,336 353,336 340,308"/>
+      <line x1="327" y1="308" x2="353" y2="308"/>
+      <line x1="340" y1="308" x2="340" y2="265"/>
+    </g>
+    <g stroke="#c0392b" stroke-width="3" fill="#c0392b">
+      <line x1="340" y1="265" x2="340" y2="221"/>
+      <polygon points="327,221 353,221 340,193"/>
+      <line x1="327" y1="193" x2="353" y2="193"/>
+      <line x1="340" y1="193" x2="340" y2="150"/>
+      <line x1="200" y1="380" x2="200" y2="336"/>
+      <polygon points="187,336 213,336 200,308"/>
+      <line x1="187" y1="308" x2="213" y2="308"/>
+      <line x1="200" y1="308" x2="200" y2="265"/>
+    </g>
+    <text x="168" y="212" text-anchor="end" font-weight="bold" fill="#2c3e50">D1</text>
+    <text x="168" y="327" text-anchor="end" font-weight="bold" fill="#2c3e50">D3</text>
+    <text x="372" y="212" font-weight="bold" fill="#2c3e50">D2</text>
+    <text x="372" y="327" font-weight="bold" fill="#2c3e50">D4</text>
+
+    <!-- direction arrows on the current path -->
+    <g fill="#ff7f0e">
+      <polygon points="408,258 390,265 408,272"/>
+      <polygon points="333,246 340,232 347,246"/>
+      <polygon points="308,143 290,150 308,157"/>
+      <polygon points="263,156 270,170 277,156"/>
+      <polygon points="263,322 270,336 277,322"/>
+      <polygon points="238,373 220,380 238,387"/>
+      <polygon points="193,294 200,280 207,294"/>
+      <polygon points="148,258 130,265 148,272"/>
+    </g>
+
+    <!-- nodes -->
+    <circle cx="80" cy="265" r="3.5" fill="#2c3e50"/>
+    <circle cx="460" cy="265" r="3.5" fill="#2c3e50"/>
+    <circle cx="270" cy="150" r="3.5" fill="#2c3e50"/>
+    <circle cx="270" cy="380" r="3.5" fill="#2c3e50"/>
+    <text x="270" y="86" text-anchor="middle" font-weight="bold" fill="#2c3e50">dc_plus</text>
+    <text x="80" y="240" text-anchor="middle" font-weight="bold" fill="#2c3e50">ac_a</text>
+    <text x="460" y="240" text-anchor="middle" font-weight="bold" fill="#2c3e50">ac_b</text>
+    <text x="80" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#34495e">−</text>
+    <text x="460" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#c0392b">+</text>
+  </g>
+
+  <!-- shared captions -->
+  <text x="560" y="585" text-anchor="middle" font-size="13" fill="#2c3e50">In both half-cycles the current enters the load at its top (+): the load sees one-way current — bumpy DC with bumps at 100 Hz.</text>
+  <text x="560" y="607" text-anchor="middle" font-size="13" fill="#2c3e50">Each path crosses two diodes, so about 2 × 1 V ≈ 2 V is lost. Red = the pair conducting now; grey = off.</text>
+  <text x="560" y="630" text-anchor="middle" font-size="11.5" fill="#888888">Every diode arrow points up: current may only pass that way, whichever side is positive.</text>
+</svg>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bench Power Supply — where the lessons are right now</title>
+<style>
+  :root {
+    --ink: #2c3e50;
+    --mute: #5b6b7c;
+    --line: #d7dee6;
+    --done: #2e7d32;
+    --next: #c0392b;
+    --plan: #8a97a5;
+    --bg: #f7f9fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 32px 64px;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+    font-size: 15px; line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.3px; }
+  .sub { color: var(--mute); margin: 0 0 34px; font-size: 15px; }
+  h2 {
+    font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px;
+    color: var(--mute); font-weight: 700;
+    margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line);
+  }
+  .bar { display: flex; gap: 3px; margin: 0 0 30px; }
+  .seg { height: 8px; border-radius: 4px; }
+  .seg.done { background: var(--done); }
+  .seg.next { background: var(--next); }
+  .seg.plan { background: #dfe5ec; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(44,62,80,.09); }
+  th, td { text-align: left; padding: 11px 15px; border-bottom: 1px solid #eef2f6; vertical-align: top; }
+  th { background: #eef2f6; font-size: 12px; text-transform: uppercase; letter-spacing: .9px; color: var(--mute); }
+  tr:last-child td { border-bottom: none; }
+  td.num { color: var(--mute); width: 52px; font-variant-numeric: tabular-nums; }
+  code { background: #eef2f6; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: #34495e; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; }
+  .tag.done { background: #e8f4e9; color: var(--done); }
+  .tag.next { background: #fdecea; color: var(--next); }
+  .tag.plan { background: #eff1f4; color: var(--plan); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(44,62,80,.09); display: flex; flex-direction: column; }
+  figure img { width: 100%; display: block; background: #fff; }
+  figcaption { padding: 13px 16px 15px; font-size: 13.5px; border-top: 1px solid #eef2f6; }
+  figcaption b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  figcaption span { color: var(--mute); }
+  .wide { grid-column: 1 / -1; }
+
+  .note { background: #fff8ec; border-left: 4px solid #ff7f0e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 24px 0 0; font-size: 14px; }
+  .note b { color: #c77000; }
+  .empty { color: var(--mute); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Bench Power Supply — where the lessons are right now</h1>
+  <p class="sub">Goal: a 0–30 V, 0–10 A constant-voltage / constant-current lab supply, learned one lesson at a time in KiCad + ngspice. Every schematic below is a working reference project in <code>kicad/</code>.</p>
+
+  <div class="bar">
+    <div class="seg done" style="flex:4"></div>
+    <div class="seg next" style="flex:1"></div>
+    <div class="seg plan" style="flex:6"></div>
+  </div>
+
+  <h2>Lesson status</h2>
+  <table>
+    <thead>
+      <tr><th class="num">#</th><th>Lesson</th><th>KiCad project</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">0</td>
+        <td>Power, heat, and finding your way around KiCad</td>
+        <td><code>kicad/00-hello-reference</code></td>
+        <td><span class="tag done">Ready</span></td>
+      </tr>
+      <tr>
+        <td class="num">0b</td>
+        <td>The physics toolkit: charge, voltage, resistance, Kirchhoff, dividers, power, heat</td>
+        <td><code>kicad/00b-divider</code><br><code>kicad/00b-leads</code></td>
+        <td><span class="tag done">Ready</span></td>
+      </tr>
+      <tr>
+        <td class="num">1</td>
+        <td>AC to DC: transformer, bridge rectifier, smoothing capacitor</td>
+        <td><code>kicad/01a-small-rectifier</code><br><code>kicad/01b-full-rectifier</code></td>
+        <td><span class="tag done">Ready</span></td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td>The linear regulator and why it gets hot (heatsinks, the 400 W problem)</td>
+        <td><code>kicad/02a-series-pass</code></td>
+        <td><span class="tag done">Ready</span></td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td>Control loops with an op-amp: constant voltage, then constant current</td>
+        <td class="empty">not built yet</td>
+        <td><span class="tag next">Next</span></td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td>The buck converter: switching instead of burning</td>
+        <td class="empty">not built yet</td>
+        <td><span class="tag plan">Planned</span></td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td>Full size: buck pre-regulator + linear post-regulator</td>
+        <td class="empty">not built yet</td>
+        <td><span class="tag plan">Planned</span></td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td>The mains side and safety, parts list priced in South Africa</td>
+        <td class="empty">not built yet</td>
+        <td><span class="tag plan">Planned</span></td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td>(optional) PCB layout</td>
+        <td class="empty">not built yet</td>
+        <td><span class="tag plan">Planned</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>The circuits as they stand in KiCad</h2>
+  <div class="grid">
+
+    <figure>
+      <img src="00-hello-reference.png" alt="Lesson 0 hello reference schematic">
+      <figcaption>
+        <b>Lesson 0 — <code>00-hello-reference</code></b>
+        <span>A voltage source and two resistors. The first circuit: check Ohm's law and power by hand, then in the simulator.</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="00b-divider.png" alt="Lesson 0b voltage divider schematic">
+      <figcaption>
+        <b>Lesson 0b — <code>00b-divider</code></b>
+        <span>The voltage divider: how two resistors split a voltage, and why a load across the output changes the answer.</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="00b-leads.png" alt="Lesson 0b leads and wire resistance schematic">
+      <figcaption>
+        <b>Lesson 0b — <code>00b-leads</code></b>
+        <span>Wire and lead resistance: the small resistances you normally ignore, and when they stop being ignorable at 10 A.</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="01a-small-rectifier.png" alt="Lesson 1 small rectifier schematic">
+      <figcaption>
+        <b>Lesson 1 — <code>01a-small-rectifier</code></b>
+        <span>Transformer, diode, smoothing capacitor: rectification and ripple on a small scale, safe to simulate.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="wide">
+      <img src="01b-full-rectifier.png" alt="Lesson 1 full bridge rectifier schematic">
+      <figcaption>
+        <b>Lesson 1 — <code>01b-full-rectifier</code></b>
+        <span>The full bridge: four diodes, both half-cycles used, 100 Hz ripple, two diode drops, and the current spikes that charge the capacitor.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="wide">
+      <img src="02a-series-pass.png" alt="Lesson 2 series pass regulator schematic">
+      <figcaption>
+        <b>Lesson 2 — <code>02a-series-pass</code></b>
+        <span>A 12 V zener sets the voltage, a 2N3055 passes the current, and the emitter follows the base. 20 V in, 0 to 1 A swept — a scaled-down model of the 40 V, 10 A version.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="wide">
+      <img src="02b-thermal-path.png" alt="Lesson 2 thermal path from junction to air">
+      <figcaption>
+        <b>Lesson 2 — where the heat goes</b>
+        <span>Junction to case to heatsink to air: three thermal resistances in series. 30 W through 2.82 °C/W is an 85 K rise, which puts the junction exactly on the 125 °C design limit.</span>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="note">
+    <b>Two gaps worth knowing about.</b>
+    <code>kicad/01b-full-rectifier</code> is a finished, checked project, but no lesson note links to it yet — the Lesson 1 text still walks through <code>01a</code> only.
+    And <code>my-work/</code> is empty: none of the reference circuits have been rebuilt by you yet, which is the actual exercise in each lesson.
+    Lesson 2 is the one to open next: <code>lessons/02-linear-regulator.md</code>, then build <code>my-work/regulator</code>.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,569 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 8cd343a0-4841-4b0b-8f30-53b76d7c73eb)
+
+  (paper "A4")
+
+  (title_block (title "Lesson 0b: voltage divider"))
+
+  (lib_symbols
+    (symbol "Simulation_SPICE:VDC"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.0254)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "V"
+        (at 2.54 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Value" "1"
+        (at 2.54 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Pins" "1=+ 2=-"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Type" "DC"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Device" "V"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) (justify left) hide)
+      )
+      (property "ki_keywords" "simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Voltage source, DC"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "VDC_0_0"
+        (polyline
+          (pts
+            (xy -1.27 0.254)
+            (xy 1.27 0.254)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy -0.762 -0.254)
+            (xy -1.27 -0.254)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy 0.254 -0.254)
+            (xy -0.254 -0.254)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy 1.27 -0.254)
+            (xy 0.762 -0.254)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (text "+"
+          (at 0 1.905 0)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+      )
+      (symbol "VDC_0_1"
+        (circle
+          (center 0 0)
+          (radius 2.54)
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "VDC_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Simulation_SPICE:0"
+      (power)
+      (pin_names
+        (offset 0)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#GND"
+        (at 0 -2.54 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Value" "0"
+        (at 0 -1.778 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_keywords" "simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "0V reference potential for simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "0_0_1"
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy 0 -1.27)
+            (xy 1.27 0)
+            (xy -1.27 0)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "0_1_1"
+        (pin power_in line (at 0 0 0) (length 0) hide (name "0"
+  (effects
+    (font
+      (size 1.016 1.016)
+    )
+  )
+) (number "1"
+  (effects
+    (font
+      (size 1.016 1.016)
+    )
+  )
+))
+      )
+    )
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  (junction (at 40 112) (diameter 0) (color 0 0 0 0) (uuid e29c04c1-2525-47bf-bfc1-2026fe063264))
+  (junction (at 90 62) (diameter 0) (color 0 0 0 0) (uuid 60bc336b-8a5d-489a-b05f-b457862caae6))
+  (junction (at 90 86) (diameter 0) (color 0 0 0 0) (uuid 35f3deda-fa05-4a15-9b38-d8bd849d80ba))
+  (junction (at 90 112) (diameter 0) (color 0 0 0 0) (uuid 9e49c027-ad5b-41f9-8506-e942d0cedf20))
+  (junction (at 165 62) (diameter 0) (color 0 0 0 0) (uuid 05d8d6cf-4910-40e7-b421-9c4322834a10))
+  (junction (at 165 86) (diameter 0) (color 0 0 0 0) (uuid b81c2d17-604e-40ca-ada4-982f39c865f9))
+  (junction (at 165 112) (diameter 0) (color 0 0 0 0) (uuid 891ae951-d972-49f8-a2b9-f21edb5abe14))
+  (junction (at 191 112) (diameter 0) (color 0 0 0 0) (uuid bbf9e12a-bc33-489e-90f3-326bef6b861d))
+  (junction (at 240 86) (diameter 0) (color 0 0 0 0) (uuid 818aa17a-4ee0-4462-aa97-8fad8d7716c0))
+  (junction (at 240 112) (diameter 0) (color 0 0 0 0) (uuid 03c0fb36-c5c2-4b19-9ca9-a4372b0a5cba))
+  (wire (pts (xy 40 82.92) (xy 40 62)) (stroke (width 0) (type default)) (uuid 3275e202-1717-4972-b05f-b463092c2deb))
+  (wire (pts (xy 40 62) (xy 90 62)) (stroke (width 0) (type default)) (uuid 29ec8909-9494-44ff-b024-41b0f48ac790))
+  (wire (pts (xy 90 62) (xy 165 62)) (stroke (width 0) (type default)) (uuid 3d63433a-2a6a-490c-be19-1f487ccc24cd))
+  (wire (pts (xy 165 62) (xy 240 62)) (stroke (width 0) (type default)) (uuid a4cad4f3-2f52-4988-997e-338566a02595))
+  (wire (pts (xy 40 93.08) (xy 40 112)) (stroke (width 0) (type default)) (uuid f0c7849a-cb99-499e-824a-bbb1a09556d6))
+  (wire (pts (xy 40 112) (xy 90 112)) (stroke (width 0) (type default)) (uuid 5485a576-9d51-4352-acc1-6b69de89f49e))
+  (wire (pts (xy 90 112) (xy 165 112)) (stroke (width 0) (type default)) (uuid 486a29c5-e54e-4dce-a2ef-95a52215af43))
+  (wire (pts (xy 165 112) (xy 191 112)) (stroke (width 0) (type default)) (uuid f6546327-a8cb-4c52-b81c-67fd75fbf32a))
+  (wire (pts (xy 191 112) (xy 240 112)) (stroke (width 0) (type default)) (uuid 1bffc2dc-5cea-4a0c-a33d-d89c11d8ace1))
+  (wire (pts (xy 240 112) (xy 266 112)) (stroke (width 0) (type default)) (uuid 26f2b364-b33c-4998-aa3c-06fb415c48e0))
+  (wire (pts (xy 90 62) (xy 90 72.19)) (stroke (width 0) (type default)) (uuid 980717ac-536c-4f8d-9f10-0dc963221036))
+  (wire (pts (xy 90 79.81) (xy 90 86)) (stroke (width 0) (type default)) (uuid 703aec63-34f8-411f-943f-a68e0684e2e0))
+  (wire (pts (xy 90 86) (xy 90 92.19)) (stroke (width 0) (type default)) (uuid 31868cd9-1149-416e-8946-b790e6962b50))
+  (wire (pts (xy 90 99.81) (xy 90 112)) (stroke (width 0) (type default)) (uuid cd70323c-9b6a-4afe-94f6-769db360582c))
+  (wire (pts (xy 90 86) (xy 100 86)) (stroke (width 0) (type default)) (uuid 998f8c56-1c7b-4f81-8d8c-1af234d6dd81))
+  (wire (pts (xy 165 62) (xy 165 72.19)) (stroke (width 0) (type default)) (uuid 32f7d771-ea54-4b43-a8e1-97d4b4f4e9eb))
+  (wire (pts (xy 165 79.81) (xy 165 86)) (stroke (width 0) (type default)) (uuid e1525480-3eeb-4d27-a031-a2315c5affa3))
+  (wire (pts (xy 165 86) (xy 165 92.19)) (stroke (width 0) (type default)) (uuid 4f94b5ad-55b8-4b2a-a101-3e26fef7990f))
+  (wire (pts (xy 165 99.81) (xy 165 112)) (stroke (width 0) (type default)) (uuid bbad8754-afef-4460-9f9c-f06db6baf05f))
+  (wire (pts (xy 165 86) (xy 175 86)) (stroke (width 0) (type default)) (uuid ded1ed21-3fab-4165-8e6d-661afb47d327))
+  (wire (pts (xy 240 62) (xy 240 72.19)) (stroke (width 0) (type default)) (uuid 42cbc4ed-c2c6-4371-82a0-86b94d2b9b23))
+  (wire (pts (xy 240 79.81) (xy 240 86)) (stroke (width 0) (type default)) (uuid 2570eb76-5b5d-4df7-a551-551717ea55bb))
+  (wire (pts (xy 240 86) (xy 240 92.19)) (stroke (width 0) (type default)) (uuid 01275735-6078-4f8f-b267-5945e240458e))
+  (wire (pts (xy 240 99.81) (xy 240 112)) (stroke (width 0) (type default)) (uuid f12c43db-acdb-461a-bc14-1add1ad11590))
+  (wire (pts (xy 240 86) (xy 250 86)) (stroke (width 0) (type default)) (uuid 30c629ba-541c-4471-8348-34207035c1bc))
+  (wire (pts (xy 175 86) (xy 191 86)) (stroke (width 0) (type default)) (uuid ff3ae2f4-623b-420b-ba02-7d84b9a4e25d))
+  (wire (pts (xy 191 86) (xy 191 88.19)) (stroke (width 0) (type default)) (uuid 0ecf4dc8-c81b-43c0-a47b-21cf4cbc6925))
+  (wire (pts (xy 191 95.81) (xy 191 112)) (stroke (width 0) (type default)) (uuid 8e65b160-2575-446a-ad2e-ea5e3f21174c))
+  (wire (pts (xy 250 86) (xy 266 86)) (stroke (width 0) (type default)) (uuid c7429fcd-902a-4fbe-9a83-67930fc9ab24))
+  (wire (pts (xy 266 86) (xy 266 88.19)) (stroke (width 0) (type default)) (uuid d3f085ca-2995-430e-86b5-96e311b07f68))
+  (wire (pts (xy 266 95.81) (xy 266 112)) (stroke (width 0) (type default)) (uuid 83fc3f08-4dbf-4dff-8407-97facaf37af3))
+  (label "out30" (at 55 62 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 0d75bcb1-a299-4381-83aa-82d7b8798e53))
+  (label "sense_a" (at 100 86 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 1e41a90a-b8bd-456c-9192-968846274263))
+  (label "sense_b" (at 175 86 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 03108be5-df99-4ad2-a78f-e0c5d267e8b3))
+  (label "sense_c" (at 250 86 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 1baadb56-96cb-4751-b301-7d0a285eb0ce))
+  (text "Lesson 0b (A): how a bench supply measures its own output with a voltage divider" (at 20 25 0)
+    (effects (font (size 2.54 2.54)) (justify left bottom))
+    (uuid 98da985a-1d9a-4080-be5f-b954f70fea47))
+  (text "V1 = 30 V stands for the supply output. Each divider cuts it by 12 (10k out of 120k in total)," (at 20 33 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid a91b06e5-909c-446a-b688-384069c513c9))
+  (text "so 0-30 V becomes a safe 0-2.5 V signal that a control chip can read." (at 20 37 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid fd06c77d-609f-4388-b4b7-a72e569f930d))
+  (text "(a) unloaded: 2.500 V" (at 76 122 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 30819fe8-fa69-4a37-9a47-2785efa3818d))
+  (text "(b) 1 Meg load: barely changes" (at 151 122 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid a8f97f73-5275-45a2-a5c7-356dd7593e02))
+  (text "(c) 10k load: drops a lot" (at 226 122 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 839e4be2-1c5f-4ed7-8dfe-301a117dbeda))
+  (text "A load on the midpoint sits in parallel with the bottom resistor and pulls the reading down." (at 20 130 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 6cf65a89-3246-417b-aa28-1cd6dc0e1de9))
+  (text "A sense input must draw almost nothing: its load must be much bigger than 10k." (at 20 134 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 95c89ecc-06ab-46cd-a605-5be85655d5f1))
+  (text ".op" (at 20 142 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f27f65c5-4848-4d5c-bd21-4e266cd35b2b))
+  (symbol (lib_id "Simulation_SPICE:VDC") (at 40 88 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 8c4fe02e-5393-44d8-a16e-df7f89cf35c9)
+    (property "Reference" "V1" (at 43.81 86.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "30" (at 43.81 89.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 40 88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for" (at 40 88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=+ 2=-" (at 40 88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Type" "DC" (at 40 88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "V" (at 40 88 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid c857d55d-29ed-41a3-83bc-d4884b3ab9e4))
+    (pin "2" (uuid 904ebb84-28fd-4af3-b8e8-99d50900b336))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "V1") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:0") (at 40 112 0) (unit 1)
+    (in_bom no) (on_board no) (dnp no)
+    (uuid 618c7155-3dd9-44e3-925d-8c180ffc3dbf)
+    (property "Reference" "#PWR01" (at 40 112 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "0" (at 40 113.778 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "" (at 40 112 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device" (at 40 112 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid be111250-eb06-4165-9466-aca9d0fd032a))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "#PWR01") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 90 76 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 21e2dc5d-6d58-4671-ba0f-83694b37de79)
+    (property "Reference" "R1" (at 92.286 74.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "110k" (at 92.286 77.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 90 76 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 90 76 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4473b7a2-e923-4267-a89c-6e60f66d01bc))
+    (pin "2" (uuid 40552ec3-0fc6-4925-9c84-87c1ad8a025a))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R1") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 90 96 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 9719b5c4-58e8-4163-84d9-cd2f8e5ce8f2)
+    (property "Reference" "R2" (at 92.286 94.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "10k" (at 92.286 97.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 90 96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 90 96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 3f06f072-1330-446b-a198-7b91ead59f18))
+    (pin "2" (uuid 2867f077-643b-417a-a45d-1e6e9b126f83))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R2") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 165 76 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 8774b308-1524-4341-a3a4-95143a2d3ff0)
+    (property "Reference" "R3" (at 167.286 74.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "110k" (at 167.286 77.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 165 76 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 165 76 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 59c2397b-360c-4a1f-8ad4-33f28439d014))
+    (pin "2" (uuid 18e94e08-2dd4-4ffb-8744-41a490a85f30))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R3") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 165 96 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid e6bbaf9a-6c35-43ea-be77-612fec4a6512)
+    (property "Reference" "R4" (at 167.286 94.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "10k" (at 167.286 97.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 165 96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 165 96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 07a93250-1d6d-4337-8f5a-b4cc649ad752))
+    (pin "2" (uuid e3cdd2d3-7550-4b34-97bd-6bb69215630a))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R4") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 240 76 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid fc4f8a7e-adde-455f-b226-8822c7531a53)
+    (property "Reference" "R5" (at 242.286 74.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "110k" (at 242.286 77.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 240 76 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 240 76 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid dd0d0f4e-8b78-4237-8af6-b485ec5551fa))
+    (pin "2" (uuid 54f4f63e-3c00-4b35-996b-da536b971bef))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R5") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 240 96 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 20fd8aa2-5c45-487e-b584-a63594f64831)
+    (property "Reference" "R6" (at 242.286 94.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "10k" (at 242.286 97.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 240 96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 240 96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 6ddb31b8-36d6-4706-9c77-f2ee09709c4a))
+    (pin "2" (uuid db5594f4-a8da-4d7d-b4c7-890d4ed24000))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R6") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 191 92 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 72346e88-912d-4561-a8ea-bd38c81b3487)
+    (property "Reference" "R7" (at 193.286 90.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "1M" (at 193.286 93.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 191 92 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 191 92 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 194942b0-d30e-4e92-a3ee-2bf4f16b1aed))
+    (pin "2" (uuid a49e8b15-62f5-47d7-b488-c61a908faf93))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R7") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 266 92 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 6ea82752-1bab-4191-aac3-d7525f135373)
+    (property "Reference" "R8" (at 268.286 90.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "10k" (at 268.286 93.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 266 92 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 266 92 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 620b2753-4ed0-41b0-9fe7-33b7d99a6ef2))
+    (pin "2" (uuid a7523b16-0419-4a8f-a3fc-79256816341b))
+    (instances (project "divider" (path "/8cd343a0-4841-4b0b-8f30-53b76d7c73eb" (reference "R8") (unit 1))))
+  )
+  (sheet_instances (path "/" (page "1")))
+)

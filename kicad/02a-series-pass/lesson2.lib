@@ -1,0 +1,7 @@
+* Lesson 2 device models
+* 2N3055: 15 A, 60 V, 115 W at Tc=25 C, Rth(j-c) 1.52 C/W (onsemi/ST datasheet).
+* This is a simplified DC model: the thermal and SOA limits are NOT simulated.
+.model 2N3055 NPN (IS=2.5E-12 BF=60 VAF=100 IKF=10 ISE=1E-10 NE=1.5
++ BR=4 VAR=20 RB=0.5 RC=0.05 RE=0.02 CJE=1N CJC=0.5N TF=1U TR=10U)
+* 1N4742A: 12 V, 1 W zener (Izt = 21 mA, Zzt = 9 ohm typical).
+.model 1N4742A D (IS=1E-12 BV=12 IBV=0.021 RS=2)

@@ -1,0 +1,861 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid c3e81532-f1a1-4235-a36c-30b8213359f6)
+
+  (paper "A4")
+
+  (title_block (title "Lesson 1 (B): the full-size rectifier for the 10 A bench supply"))
+
+  (lib_symbols
+    (symbol "Simulation_SPICE:VSIN"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.0254)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "V"
+        (at 2.54 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Value" "VSIN"
+        (at 2.54 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Pins" "1=+ 2=-"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Params" "dc=0 ampl=1 f=1k ac=1"
+        (at 2.54 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Sim.Type" "SIN"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Device" "V"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) (justify left) hide)
+      )
+      (property "ki_keywords" "simulation ac vac"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Voltage source, sinusoidal"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "VSIN_0_0"
+        (arc
+          (start 0 0)
+          (mid -0.635 0.6323)
+          (end -1.27 0)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (arc
+          (start 0 0)
+          (mid 0.635 -0.6323)
+          (end 1.27 0)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (text "+"
+          (at 0 1.905 0)
+          (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+        )
+      )
+      (symbol "VSIN_0_1"
+        (circle
+          (center 0 0)
+          (radius 2.54)
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "VSIN_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Simulation_SPICE:D"
+      (pin_numbers hide)
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Value" "D"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Sim.Device" "D"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Sim.Pins" "1=K 2=A"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "ki_keywords" "simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Diode for simulation or PCB"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "D_0_1"
+        (polyline
+          (pts
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+          )
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27)
+          )
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "D_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Simulation_SPICE:0"
+      (power)
+      (pin_names
+        (offset 0)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#GND"
+        (at 0 -2.54 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Value" "0"
+        (at 0 -1.778 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_keywords" "simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "0V reference potential for simulation"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "0_0_1"
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy 0 -1.27)
+            (xy 1.27 0)
+            (xy -1.27 0)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "0_1_1"
+        (pin power_in line (at 0 0 0) (length 0) hide (name "0"
+  (effects
+    (font
+      (size 1.016 1.016)
+    )
+  )
+) (number "1"
+  (effects
+    (font
+      (size 1.016 1.016)
+    )
+  )
+))
+      )
+    )
+    (symbol "Device:C_Polarized"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (effects (font
+  (size 1.27 1.27)
+) hide)
+      )
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy -1.778 2.286)
+            (xy -0.762 2.286)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy -1.27 2.794)
+            (xy -1.27 1.778)
+          )
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type outline)
+          )
+        )
+      )
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  (junction (at 120 90) (diameter 0) (color 0 0 0 0) (uuid 238641a5-aa63-4f2f-92d7-cc6acfabd2c6))
+  (junction (at 165 50) (diameter 0) (color 0 0 0 0) (uuid 7e2b3996-6221-4f8a-b9e5-906c8f9da049))
+  (junction (at 165 90) (diameter 0) (color 0 0 0 0) (uuid 8fe348f4-1424-4fb5-9ec1-633419903b80))
+  (junction (at 165 130) (diameter 0) (color 0 0 0 0) (uuid 3a27246f-fede-4288-97a9-c5b6e29fe330))
+  (junction (at 190 130) (diameter 0) (color 0 0 0 0) (uuid 337cb526-b546-4453-a919-02dd28ac4bbf))
+  (junction (at 215 50) (diameter 0) (color 0 0 0 0) (uuid bbd1d605-16c6-497a-b309-f7c31c40efc5))
+  (junction (at 215 130) (diameter 0) (color 0 0 0 0) (uuid 74fa1375-b1fe-4cef-8b5d-eeab385277f9))
+  (wire (pts (xy 40 94.92) (xy 40 90)) (stroke (width 0) (type default)) (uuid 27b29ef9-3437-4fa1-a80b-ce42b88a3d21))
+  (wire (pts (xy 40 90) (xy 58.19 90)) (stroke (width 0) (type default)) (uuid 5f7045b4-040e-4b04-8840-ae0610a5fc86))
+  (wire (pts (xy 65.81 90) (xy 120 90)) (stroke (width 0) (type default)) (uuid 49d8e478-4fc6-4cb1-bab1-a7128fb15fd4))
+  (wire (pts (xy 40 105.08) (xy 40 118)) (stroke (width 0) (type default)) (uuid 412329b3-f85a-43a4-820a-a9854986c735))
+  (wire (pts (xy 40 118) (xy 70 118)) (stroke (width 0) (type default)) (uuid 95d65f7b-2621-4a38-b019-8f3226c3a4ad))
+  (wire (pts (xy 120 66.19) (xy 120 50)) (stroke (width 0) (type default)) (uuid 5a3529a2-f4b3-4856-8528-35b0b7766d0c))
+  (wire (pts (xy 120 50) (xy 165 50)) (stroke (width 0) (type default)) (uuid 757374ee-9448-47dd-b088-3c7feb8d791d))
+  (wire (pts (xy 165 50) (xy 215 50)) (stroke (width 0) (type default)) (uuid 68cf6ac7-d3a0-48c7-b6f3-058077101f25))
+  (wire (pts (xy 165 66.19) (xy 165 50)) (stroke (width 0) (type default)) (uuid c46be1e9-913c-4dbd-a5a7-19365d2b0e13))
+  (wire (pts (xy 120 73.81) (xy 120 90)) (stroke (width 0) (type default)) (uuid 658f5ef0-8084-45ae-b0bc-beeacb02d2b5))
+  (wire (pts (xy 120 90) (xy 120 106.19)) (stroke (width 0) (type default)) (uuid f47f70e6-71aa-4c3c-a5f6-1dafc823a56a))
+  (wire (pts (xy 165 73.81) (xy 165 90)) (stroke (width 0) (type default)) (uuid 3a6222ee-427f-4c2a-9272-be69bd8bf7b2))
+  (wire (pts (xy 165 90) (xy 165 106.19)) (stroke (width 0) (type default)) (uuid b35c1777-b10d-404d-abbc-02f08d456292))
+  (wire (pts (xy 165 90) (xy 180 90)) (stroke (width 0) (type default)) (uuid 4e632af7-3392-4c35-826a-539c38e64826))
+  (wire (pts (xy 120 113.81) (xy 120 130)) (stroke (width 0) (type default)) (uuid 27a12f88-98ef-41bf-b690-03b5e0a60025))
+  (wire (pts (xy 120 130) (xy 165 130)) (stroke (width 0) (type default)) (uuid 6f4b7847-81f7-48c7-8555-f0dfe45373f8))
+  (wire (pts (xy 165 130) (xy 190 130)) (stroke (width 0) (type default)) (uuid ff549981-5513-4815-919c-3592779f5442))
+  (wire (pts (xy 190 130) (xy 215 130)) (stroke (width 0) (type default)) (uuid 561701d9-8861-46f6-aa75-4999bc6263db))
+  (wire (pts (xy 215 130) (xy 245 130)) (stroke (width 0) (type default)) (uuid d2d9c187-8034-4994-84a8-7c2f29ca81ea))
+  (wire (pts (xy 165 113.81) (xy 165 130)) (stroke (width 0) (type default)) (uuid 8cdb9088-d1da-476c-afff-de1bbf0ff321))
+  (wire (pts (xy 190 130) (xy 190 136)) (stroke (width 0) (type default)) (uuid c6c4b5ef-134e-48e3-a1fd-a1c4bc3f918e))
+  (wire (pts (xy 215 50) (xy 215 86.19)) (stroke (width 0) (type default)) (uuid 7f716925-a84d-4367-9f6e-f5ebdd48cf87))
+  (wire (pts (xy 215 93.81) (xy 215 130)) (stroke (width 0) (type default)) (uuid 287f7dda-210b-4755-85af-4845f9ecfb03))
+  (wire (pts (xy 215 50) (xy 245 50)) (stroke (width 0) (type default)) (uuid 3e5e3c6c-e27f-4eac-85f6-a6a3f49e31bc))
+  (wire (pts (xy 245 50) (xy 245 86.19)) (stroke (width 0) (type default)) (uuid 8184b04b-1164-407d-8289-7ddee87ed108))
+  (wire (pts (xy 245 93.81) (xy 245 130)) (stroke (width 0) (type default)) (uuid 542a4e5b-c471-4d91-9432-babbd7cc3fbd))
+  (label "ac_a" (at 80 90 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 6971ba43-5206-4a96-b8b8-a33a5a7d4018))
+  (label "ac_b" (at 56 118 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f2faa565-f506-403c-8fb9-3a5af7690d04))
+  (label "ac_b" (at 169 90 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid aa6ad551-7f5d-4b87-b15f-2ee5d462ec2d))
+  (label "dc_plus" (at 190 50 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid c9538f3e-ae3f-4524-8f47-8fbf157508e1))
+  (text "Lesson 1 (B): the full-size rectifier for the 10 A bench supply" (at 20 18 0)
+    (effects (font (size 2.54 2.54)) (justify left bottom))
+    (uuid c78bb353-3315-444a-b2ba-6ab0e3fdb784))
+  (text "Transformer secondary (a simulated AC source + its winding resistance) -> bridge of 4 diodes -> smoothing capacitor -> load." (at 20 25 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 41896ca7-5476-454b-b100-b3f490921a2e))
+  (text "30 V transformer" (at 22 66 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 81440e3c-8654-4998-bb12-49091e2a02d0))
+  (text "30 V RMS = 42.43 V peak, 50 Hz" (at 22 70 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 72490888-3091-4220-a99d-385138a48dad))
+  (text "winding resistance" (at 52 82 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 3624adf0-dca7-4ee9-903d-a036b90835e1))
+  (text "top diodes: let current into dc_plus" (at 96 44 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 2b39ec32-2d28-4a01-8257-23e4b938f81d))
+  (text "bottom diodes: let current return from ground" (at 96 142 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 6ea2c523-ae1a-488c-8055-11fcf986d66e))
+  (text "smoothing capacitor" (at 218 76 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid afb73480-cb04-4034-b9d0-c0d5b814c36d))
+  (text "load" (at 250 76 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 0e2c4ab5-5aad-403f-be21-26cd4e968fb0))
+  (text "(ground, 0 V)" (at 195 138 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 7399dc55-47f0-4324-aa36-5165b3bef720))
+  (text "Same circuit as 01a, scaled up: a 30 V RMS secondary (42.43 V peak), a big 47 000 uF (47 mF) capacitor and a 3.8 ohm load (about 10 A)." (at 20 156 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid de794451-676d-4f80-9f65-3877a4ca953b))
+  (text "Watch the diode current: it flows only in short, tall spikes at the voltage peaks, much bigger than the 10 A the load takes." (at 20 161 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 0a0fac43-60fd-4cff-a50d-a356a0dad8ad))
+  (text "Switch-on: with phase=90 the source starts at its peak and the empty capacitor draws a huge surge (see lesson text)." (at 20 166 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f4bdc436-ee46-4d85-90f8-7b3defcb7891))
+  (text "Diode model (Sim.Params): is=5.5n n=1.5 rs=0.0123, about 0.75 V at 1 A, 0.95 V at 10 A, 1.06 V at 17.5 A." (at 20 171 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 985a6231-d59c-4b5e-8948-a24d809c9cd6))
+  (text ".tran 20u 300m" (at 20 180 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid b6064e73-008e-4394-9121-d66edbc4c15e))
+  (text ".options gmin=1e-9" (at 20 185 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid d0a23a19-32f4-4dec-a01a-7928ffac175f))
+  (text "(.options gmin: helps ngspice with the floating bridge nodes; without it the run stops part-way through)" (at 20 190 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 8c5f3422-ee0e-4bf7-a9ec-b3359148abe2))
+  (symbol (lib_id "Simulation_SPICE:VSIN") (at 40 100 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid e6e1935f-7948-49c3-8e8f-bbdba0170ae5)
+    (property "Reference" "V1" (at 43.81 98.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "VSIN" (at 43.81 101.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=+ 2=-" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Params" "dc=0 ampl=42.43 f=50 phase=0" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Type" "SIN" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "V" (at 40 100 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 95071253-0269-4960-bbd3-79ea2bd3d5a9))
+    (pin "2" (uuid 98cb1ab6-2b30-4a73-ad75-1aafac60534d))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "V1") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 62 90 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 3b478b0e-bd47-47d3-8e04-c42e21494d5e)
+    (property "Reference" "R1" (at 62 87.714 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "0.1" (at 62 92.286 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 62 90 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 62 90 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 02401a81-4b38-48be-9464-2a2fbbda5ad2))
+    (pin "2" (uuid 3851c8ff-70e7-4e99-ab40-a34a2df3dcc7))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "R1") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:D") (at 120 70 270) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid b3f78bcb-8aec-453a-9b7a-aa17c49ecbb6)
+    (property "Reference" "D1" (at 122.54 68.73 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "D" (at 122.54 71.27 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 120 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs" (at 120 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "D" (at 120 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=K 2=A" (at 120 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Params" "is=5.5n n=1.5 rs=0.0123" (at 120 70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid e725fc21-0649-4438-ab84-d29c881302a5))
+    (pin "2" (uuid 3bd41578-d00a-4ce3-b15e-92de089274d6))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "D1") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:D") (at 165 70 270) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 43df3e8b-a1c9-4726-a7b0-b8446ed77de0)
+    (property "Reference" "D2" (at 167.54 68.73 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "D" (at 167.54 71.27 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 165 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs" (at 165 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "D" (at 165 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=K 2=A" (at 165 70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Params" "is=5.5n n=1.5 rs=0.0123" (at 165 70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 08256ead-4a56-45f4-a9e1-23ea5b56ae07))
+    (pin "2" (uuid 1829bc94-1f97-4abe-87d8-50a6bd929fd6))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "D2") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:D") (at 120 110 270) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid aabf8af3-1252-4ceb-841f-f660c361f907)
+    (property "Reference" "D3" (at 122.54 108.73 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "D" (at 122.54 111.27 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 120 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs" (at 120 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "D" (at 120 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=K 2=A" (at 120 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Params" "is=5.5n n=1.5 rs=0.0123" (at 120 110 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid e62572e2-a458-4360-a190-743a8e7e308c))
+    (pin "2" (uuid cf989ce0-b472-4de0-b6d6-3be89194d62e))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "D3") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:D") (at 165 110 270) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid a7ea2bb9-f10e-4f77-b5a7-100b69ed6456)
+    (property "Reference" "D4" (at 167.54 108.73 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "D" (at 167.54 111.27 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 165 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs" (at 165 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Device" "D" (at 165 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Pins" "1=K 2=A" (at 165 110 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Sim.Params" "is=5.5n n=1.5 rs=0.0123" (at 165 110 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 6ee9b0d6-41b4-4d9d-ab60-0323fcd481ee))
+    (pin "2" (uuid 63879ed7-2644-4147-ba2d-e59b88277d71))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "D4") (unit 1))))
+  )
+  (symbol (lib_id "Simulation_SPICE:0") (at 190 136 0) (unit 1)
+    (in_bom no) (on_board no) (dnp no)
+    (uuid 53f35f29-77b5-4f02-bced-85b463ec9cc1)
+    (property "Reference" "#PWR01" (at 190 136 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "0" (at 190 137.778 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "" (at 190 136 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#subsec_Circuit_elements__device" (at 190 136 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid b30928c2-ec29-4a59-b84f-7f95f6b95166))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "#PWR01") (unit 1))))
+  )
+  (symbol (lib_id "Device:C_Polarized") (at 215 90 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 6f6b5d50-9f33-4035-9142-6825cac9f9bc)
+    (property "Reference" "C1" (at 218.556 88.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "47000u" (at 218.556 91.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 215 90 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 215 90 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 48fbf960-3479-442a-95e2-cd138fe9ceef))
+    (pin "2" (uuid 6804dcd5-3f1b-4c16-8c4d-4675e2a193b0))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "C1") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 245 90 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid cba5cbf3-3d82-40f1-8d8a-f8d595ee3ff1)
+    (property "Reference" "R2" (at 247.286 88.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "3.8" (at 247.286 91.27 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 245 90 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 245 90 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 9e3f4e37-791b-4162-94e7-6885f2ed9899))
+    (pin "2" (uuid cb92b320-2e5f-41bf-9aff-f007bc6dc6a6))
+    (instances (project "full-rectifier" (path "/c3e81532-f1a1-4235-a36c-30b8213359f6" (reference "R2") (unit 1))))
+  )
+  (sheet_instances (path "/" (page "1")))
+)

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="flux" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="660" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Lesson 1 (B): the transformer — the windings never touch, the iron carries the energy</text>
+
+  <!-- safety zones (same styling as block-diagram.svg) -->
+  <rect x="8" y="56" width="420" height="430" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="218" y="78" text-anchor="middle" font-weight="bold" fill="#c0392b">230 V side: can kill. Never a DIY circuit.</text>
+  <rect x="652" y="56" width="420" height="430" rx="10" fill="#eef7ee" stroke="#2e7d32" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="862" y="78" text-anchor="middle" font-weight="bold" fill="#2e7d32">30 V side: isolated — this is the side we design</text>
+
+  <!-- iron core -->
+  <text x="540" y="150" text-anchor="middle" font-size="12" fill="#555555">iron core:</text>
+  <text x="540" y="164" text-anchor="middle" font-size="12" fill="#555555">changing magnetic flux (50 Hz)</text>
+  <rect x="360" y="170" width="360" height="310" fill="#b8c0c8" stroke="#34495e" stroke-width="2"/>
+  <rect x="396" y="206" width="288" height="238" fill="#ffffff" stroke="#34495e" stroke-width="2"/>
+  <g stroke="#555555" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#flux)">
+    <line x1="410" y1="188" x2="668" y2="188"/>
+    <line x1="670" y1="462" x2="412" y2="462"/>
+  </g>
+
+  <!-- primary coil (1000 turns) -->
+  <g stroke="#1f77b4" stroke-width="2.6" fill="none">
+    <ellipse cx="378" cy="252" rx="36" ry="13"/>
+    <ellipse cx="378" cy="278" rx="36" ry="13"/>
+    <ellipse cx="378" cy="304" rx="36" ry="13"/>
+    <ellipse cx="378" cy="330" rx="36" ry="13"/>
+    <ellipse cx="378" cy="356" rx="36" ry="13"/>
+    <ellipse cx="378" cy="382" rx="36" ry="13"/>
+    <ellipse cx="378" cy="408" rx="36" ry="13"/>
+  </g>
+  <g stroke="#34495e" stroke-width="2" fill="none">
+    <polyline points="342,252 80,252"/>
+    <polyline points="342,408 80,408"/>
+  </g>
+  <circle cx="80" cy="252" r="4" fill="#34495e"/>
+  <circle cx="80" cy="408" r="4" fill="#34495e"/>
+  <text transform="rotate(-90 44 330)" x="44" y="330" text-anchor="middle" font-weight="bold" fill="#c0392b">230 V AC mains</text>
+  <text x="100" y="298" font-weight="bold" fill="#1f77b4">primary coil: 1000 turns</text>
+  <text x="100" y="318" fill="#555555">230 V, about 1.3 A from the mains</text>
+
+  <!-- secondary coil (~130 turns) -->
+  <g stroke="#ff7f0e" stroke-width="2.6" fill="none">
+    <ellipse cx="702" cy="265" rx="30" ry="12"/>
+    <ellipse cx="702" cy="297" rx="30" ry="12"/>
+    <ellipse cx="702" cy="329" rx="30" ry="12"/>
+    <ellipse cx="702" cy="361" rx="30" ry="12"/>
+    <ellipse cx="702" cy="393" rx="30" ry="12"/>
+  </g>
+  <g stroke="#34495e" stroke-width="2" fill="none">
+    <polyline points="732,265 1000,265"/>
+    <polyline points="732,393 1000,393"/>
+  </g>
+  <circle cx="1000" cy="265" r="4" fill="#34495e"/>
+  <circle cx="1000" cy="393" r="4" fill="#34495e"/>
+  <text transform="rotate(90 1036 329)" x="1036" y="329" text-anchor="middle" font-weight="bold" fill="#2e7d32">30 V AC to our circuit</text>
+  <text x="760" y="298" font-weight="bold" fill="#e67e22">secondary coil: ~130 turns</text>
+  <text x="760" y="318" fill="#555555">30 V, 10 A to our circuit</text>
+
+  <!-- isolation message in the core window -->
+  <text x="540" y="298" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">no wire connection</text>
+  <text x="540" y="318" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">between the windings</text>
+  <text x="540" y="345" text-anchor="middle" font-size="12" fill="#555555">the changing field in the iron</text>
+  <text x="540" y="361" text-anchor="middle" font-size="12" fill="#555555">transfers the power across the gap</text>
+
+  <!-- turns rule -->
+  <rect x="200" y="498" width="680" height="58" rx="6" fill="#f4f6f9" stroke="#34495e" stroke-width="1.5"/>
+  <text x="540" y="522" text-anchor="middle" font-weight="bold" fill="#2c3e50">V_secondary ÷ V_primary = turns_secondary ÷ turns_primary = 130 ÷ 1000 ≈ 0.13</text>
+  <text x="540" y="544" text-anchor="middle" font-size="12" fill="#555555">so 230 V → 30 V; power in ≈ power out → current steps up 7.7×: about 1.3 A in, 10 A out</text>
+
+  <!-- physics and safety notes -->
+  <text x="540" y="576" text-anchor="middle" font-size="12" fill="#555555">The primary’s AC makes the iron field grow, shrink and reverse 50 times a second; the changing field induces</text>
+  <text x="540" y="592" text-anchor="middle" font-size="12" fill="#555555">the secondary voltage (Faraday’s law). Steady DC makes a steady field — and induces nothing.</text>
+  <text x="540" y="620" text-anchor="middle" font-weight="bold" fill="#c0392b">Isolation = the safety hero: the 30 V side has no path back to the mains — but the 230 V side itself can kill.</text>
+  <text x="540" y="644" text-anchor="middle" font-size="12" fill="#888888">That is why mains-side parts are bought ready-made and certified, and we only ever design on the secondary side.</text>
+</svg>
